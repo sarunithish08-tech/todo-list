@@ -1,0 +1,521 @@
+/* =========================================================
+   TaskFlow - style.css
+   Navy + light dashboard theme. All colours live in :root
+   so you can change the whole theme from one place.
+   ========================================================= */
+
+:root {
+  --navy-900: #0b1d3a;
+  --navy-800: #11284d;
+  --navy-700: #1a3a6b;
+  --blue-500: #2f6bff;
+  --blue-100: #e4ecff;
+  --bg: #f2f5fa;
+  --card: #ffffff;
+  --text: #14213d;
+  --muted: #6b7a94;
+  --border: #dde4ef;
+  --success: #1f9d7a;
+  --danger: #d64550;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(11, 29, 58, 0.06), 0 6px 20px rgba(11, 29, 58, 0.06);
+  --font: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, dl, dd, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul { list-style: none; }
+
+button,
+input {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Visible keyboard focus for accessibility */
+:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Page layout (desktop: sidebar + main) ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--navy-900);
+  color: #fff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  position: sticky;
+  top: 32px;
+  box-shadow: 0 12px 32px rgba(11, 29, 58, 0.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--blue-500);
+  color: #fff;
+}
+
+.tagline {
+  margin-top: 8px;
+  color: #a9b8d4;
+  font-size: 0.95rem;
+}
+
+/* Progress ring (the one memorable element) */
+.progress-ring {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 28px auto;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg); /* start the ring at the top */
+}
+
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke-width: 9;
+}
+
+.ring-track { stroke: var(--navy-700); }
+
+.ring-fill {
+  stroke: #5fd3b0;
+  stroke-linecap: round;
+  stroke-dasharray: 276.46;      /* circumference of the circle (2 * PI * 44) */
+  stroke-dashoffset: 276.46;     /* fully hidden at the start */
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-label strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ring-label span {
+  font-size: 0.85rem;
+  color: #a9b8d4;
+}
+
+/* Counters */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: var(--navy-800);
+  border: 1px solid var(--navy-700);
+  border-radius: 12px;
+  padding: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-500);
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  color: #a9b8d4;
+}
+
+.stat dd {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ---------- Main panel ---------- */
+.main {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.main-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy-900);
+}
+
+.today {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+/* Add task row */
+.add-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.task-input::placeholder { color: #93a0b8; }
+
+.task-input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+.task-input.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(214, 69, 80, 0.12);
+}
+
+.error-message {
+  min-height: 1.4em;
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--blue-500);
+  box-shadow: 0 6px 16px rgba(47, 107, 255, 0.3);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid var(--border);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(214, 69, 80, 0.08);
+  border-color: var(--danger);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Filters */
+.filters {
+  display: inline-flex;
+  gap: 4px;
+  margin: 8px 0 18px;
+  padding: 4px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover { color: var(--navy-900); }
+
+.filter-btn.active {
+  background: #fff;
+  color: var(--navy-900);
+  box-shadow: 0 1px 4px rgba(11, 29, 58, 0.12);
+}
+
+/* ---------- Task cards ---------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.task-card:hover {
+  border-color: #b9c8e4;
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+/* Only the task you just added slides in (not every re-render) */
+.task-card.is-new {
+  animation: slide-in 0.3s ease;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-card.completed {
+  background: var(--bg);
+}
+
+/* Custom checkbox */
+.task-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid #b4c1d9;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.task-check:hover { border-color: var(--blue-500); }
+
+.task-check::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  margin-bottom: 2px;
+  transition: transform 0.15s ease;
+}
+
+.task-check:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.task-check:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere; /* long words never break the layout */
+  transition: color 0.2s ease;
+}
+
+.task-card.completed .task-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Delete button */
+.delete-btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #93a0b8;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(214, 69, 80, 0.1);
+  color: var(--danger);
+}
+
+.delete-btn svg { pointer-events: none; }
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+}
+
+.empty-state[hidden] { display: none; }
+
+.empty-state svg {
+  color: #b4c1d9;
+  margin-bottom: 8px;
+}
+
+.empty-state h3 {
+  color: var(--navy-900);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- Footer ---------- */
+.list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 16px 14px;
+    gap: 16px;
+  }
+
+  .sidebar {
+    position: static;
+    padding: 22px 20px;
+  }
+
+  /* Ring and counters sit side by side on tablets */
+  .progress-ring { margin: 20px auto; }
+
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .main { padding: 20px 16px; }
+
+  .stats { grid-template-columns: 1fr 1fr; }
+
+  .add-row { flex-direction: column; }
+  .btn-primary { width: 100%; }
+
+  .filters { display: flex; }
+  .filter-btn { flex: 1; padding: 8px 6px; }
+
+  .list-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

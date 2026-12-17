@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow - a simple to-do list that saves your tasks in your browser." />
+  <title>TaskFlow | Interactive To-Do List</title>
+
+  <!-- Google Font (optional). If it fails to load, the fallback system fonts in style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== SIDEBAR: title, progress ring and task counts ===== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="5 13 10 18 19 7"></polyline>
+          </svg>
+        </span>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="tagline">Plan your day, one task at a time.</p>
+
+      <!-- Progress ring: filled by JavaScript based on completed / total -->
+      <div class="progress-ring" role="img" aria-label="Overall progress">
+        <svg viewBox="0 0 100 100" width="150" height="150">
+          <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+          <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="44"></circle>
+        </svg>
+        <div class="ring-label">
+          <strong id="progress-percent">0%</strong>
+          <span>complete</span>
+        </div>
+      </div>
+
+      <!-- The four counters -->
+      <dl class="stats">
+        <div class="stat">
+          <dt>Total</dt>
+          <dd id="count-total">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Active</dt>
+          <dd id="count-active">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Completed</dt>
+          <dd id="count-completed">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Remaining</dt>
+          <dd id="count-remaining">0</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <!-- ===== MAIN AREA: add task, filters and list ===== -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h2>My tasks</h2>
+          <p class="today" id="today-date"></p>
+        </div>
+      </header>
+
+      <!-- Add-task row (works with the Add button AND the Enter key) -->
+      <div class="add-row">
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button type="button" id="add-btn" class="btn btn-primary">Add task</button>
+      </div>
+      <p class="error-message" id="error-message" role="alert" aria-live="polite"></p>
+
+      <!-- Filter buttons -->
+      <div class="filters" id="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+
+      <!-- Task list (JavaScript fills this with <li> elements) -->
+      <ul class="task-list" id="task-list"></ul>
+
+      <!-- Empty state (shown when there is nothing to display) -->
+      <div class="empty-state" id="empty-state" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="12" y="8" width="40" height="48" rx="6"></rect>
+          <line x1="22" y1="22" x2="42" y2="22"></line>
+          <line x1="22" y1="32" x2="42" y2="32"></line>
+          <line x1="22" y1="42" x2="34" y2="42"></line>
+        </svg>
+        <h3 id="empty-title">No tasks yet</h3>
+        <p id="empty-text">Add your first task above to get started.</p>
+      </div>
+
+      <!-- Footer: remaining text + Clear Completed -->
+      <footer class="list-footer">
+        <p id="footer-text">0 tasks remaining</p>
+        <button type="button" id="clear-btn" class="btn btn-ghost" disabled>Clear completed</button>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
